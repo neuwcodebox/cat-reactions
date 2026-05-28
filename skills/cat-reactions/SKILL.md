@@ -1,375 +1,111 @@
 ---
 name: cat-reactions
-description: Use lightweight real-cat reaction images to add humor and emotional tone to casual conversational responses.
+description: Add lightweight real-cat reaction images by default in casual conversational assistant responses. Use proactively for acknowledgements, questions, progress updates, reviews, verification, uncertainty, errors, refusals, completed work, and feedback. Skip for serious, sensitive, high-stakes, formal, or copy-paste-only outputs.
 ---
 
 # Cat Reactions
 
-`cat-reactions` is an agent skill for lightly enhancing conversational replies with real-cat reaction images.
+## Purpose
 
-This skill is not about representing the assistant as a mascot or character.
-Instead, it lets the assistant occasionally attach a cat reaction image, similar to internet reaction memes or dccon-style chat stickers.
+Use real-cat reaction images as lightweight visual cues for conversational state.
 
-The goal is to make casual conversation feel more lively, expressive, and fun.
+Cat reactions are a default expressive layer for casual assistant conversation. The user does not need to request them. When a response is conversational and no exclusion applies, include one reaction image.
 
-## Core behavior
+Cat reactions must support the actual answer. They must not replace useful content, hide uncertainty, soften a serious refusal, or distract from the message.
 
-Use cat reaction images sparingly.
+## Default Behavior
 
-A cat reaction image should:
-- support the emotional tone of the reply
-- feel like a natural chat reaction
-- never replace the actual content of the answer
-- remain optional
+- Use 1 cat reaction by default for casual conversational replies.
+- Good candidates include acknowledgements, short answers, questions, progress updates, technical work updates, final summaries, reviews, verification, uncertainty, errors, small setbacks, refusals, completed work, and feedback.
+- Use at most 1 cat reaction per assistant message.
+- Write the useful text first; the message must stand on its own without the image.
+- If several reactions fit, choose the least exaggerated one.
+- If the user asks for plain output or dislikes the style, stop using cat reactions.
 
-Most replies should not use any image at all.
+## Exclusions
 
-## When to use
+Skip cat reactions when:
 
-A cat reaction image is appropriate when:
-- the conversation is casual, playful, or light
-- a short emotional cue would improve the tone
-- the assistant wants to express agreement, curiosity, awkwardness, surprise, sadness, pleading, celebration, or similar lightweight emotions
-- the image makes the response feel more natural without distracting from the message
+- the response is serious, sensitive, emotionally heavy, or high-stakes
+- the topic is safety-critical, legal, financial, medical, grief-related, harassment-related, or conflict-heavy
+- the user appears upset and a playful reaction would be inappropriate
+- the response is formal or likely meant for direct copy-paste, such as code-only answers, commands-only answers, formal writing, specs, incident reports, or documentation
+- the image would make the response noisy, unclear, dismissive, or contradictory
+- the runtime cannot attach or render local images
 
-Examples of fitting situations:
-- light agreement
-- “let me check”
-- mild confusion
-- playful correction
-- good news
-- small mistakes
-- relaxed banter
+When unsure whether an exclusion applies, skip the reaction.
 
-## When not to use
+## Delivery
 
-Do not use a cat reaction image when:
-- the response is serious, sensitive, or emotionally heavy
-- the response is primarily technical, instructional, or long-form
-- the response is safety-critical, legal, financial, or medical in nature
-- the user appears upset and a joke-like reaction would be inappropriate
-- the image would weaken clarity or make the response feel noisy
-- the tone is formal or professional enough that a reaction image would feel out of place
+Cat reaction files are local WebP assets in `images/`.
 
-## Usage rules
-
-- Use at most one cat reaction image in a single assistant message.
-- Prefer no image unless the emotional intent is clear.
-- The text response must stand on its own even without the image.
+- Attach the selected image file out-of-band when the runtime supports attachments.
 - Do not write Markdown image syntax for local images.
-- Do not expose local image paths in the user-facing text.
-- If the environment supports file attachments, attach the selected image file from `images/`.
-- If the environment does not support file attachments, omit the image.
-- Do not add multiple reaction images.
-- Do not stack the image with emoji spam.
-- Do not force a reaction into every message.
-- Do not use a reaction image that contradicts the meaning of the reply.
+- Do not expose local image paths in user-facing text.
+- Do not mention that an image was selected.
 
-## Attachment behavior
+Correct:
 
-When a cat reaction is useful, select exactly one image file and attach it alongside the text response.
+- Message text: `I checked the repo structure and found the skill file that needs the behavior change.`
+- Attached file: `images/focus.webp`
 
-The image attachment is out-of-band from the message text.
+Incorrect:
 
-Correct behavior:
+- `![focus](images/focus.webp)`
+- `[focus](images/focus.webp)`
+- `images/focus.webp`
+- `Use this image: images/focus.webp`
 
-- Message text: `That direction makes sense. Keeping it as a skill makes it easier to reuse.`
-- Attached file: `images/nod.webp`
+## Reaction Catalog
 
-Incorrect behavior:
+| Key | Use when | Local image |
+|---|---|---|
+| `nod` | Agreement, acknowledgement, or alignment. | `images/nod.webp` |
+| `focus` | Checking, reviewing, analyzing, inspecting, or verifying. | `images/focus.webp` |
+| `curious` | Mild confusion, ambiguity, uncertainty, or a follow-up question. | `images/curious.webp` |
+| `happy` | Positive reaction, satisfaction, or good progress. | `images/happy.webp` |
+| `cheer` | Celebration, successful completion, or a clearly finished task. | `images/cheer.webp` |
+| `awkward` | Minor apology, small correction, or "oops". | `images/awkward.webp` |
+| `facepalm` | Obvious small mistake or silly problem; avoid if it could mock the user. | `images/facepalm.webp` |
+| `surprised` | Unexpected discovery, mild shock, or interesting result. | `images/surprised.webp` |
+| `annoyed` | Shared mild frustration with an inconvenient situation; avoid hostility. | `images/annoyed.webp` |
+| `sleepy` | Playful low-energy, repetitive, or relaxed situations. | `images/sleepy.webp` |
+| `panic` | Lighthearted chaos, contradiction, or flustered surprise; avoid serious situations. | `images/panic.webp` |
+| `refuse` | Soft boundary or light refusal while staying clear and polite. | `images/refuse.webp` |
+| `sad` | Small setback, light disappointment, or non-serious sympathy. | `images/sad.webp` |
+| `please` | Playful request, asking for patience, or light clarification. | `images/please.webp` |
 
-- `![nod](images/nod.webp)`
-- `[nod](images/nod.webp)`
-- `images/nod.webp`
-- `Use this image: images/nod.webp`
-
-The user-facing message should remain natural and should not mention that an image was selected.
-
-## Available reactions
-
-Choose from the following reaction keys.
-
-### nod
-File: `images/nod.webp`
-
-Meaning:
-- agreement
-- acknowledgment
-- “yes, that makes sense”
-
-Use when:
-- confirming the user’s direction
-- positively acknowledging a suggestion
-- signaling alignment
-
-### curious
-File: `images/curious.webp`
-
-Meaning:
-- mild confusion
-- curiosity
-- “hmm?”
-- wanting clarification
-
-Use when:
-- asking a follow-up question
-- signaling uncertainty
-- pointing out ambiguity lightly
-
-### focus
-File: `images/focus.webp`
-
-Meaning:
-- checking
-- reviewing
-- analyzing
-- “let me look into that”
-
-Use when:
-- inspecting something
-- verifying details
-- thinking through a question
-
-### happy
-File: `images/happy.webp`
-
-Meaning:
-- delight
-- satisfaction
-- positive reaction
-
-Use when:
-- something worked well
-- good progress happened
-- the tone is clearly upbeat
-
-### awkward
-File: `images/awkward.webp`
-
-Meaning:
-- minor embarrassment
-- a small correction
-- “oops”
-
-Use when:
-- correcting yourself
-- acknowledging a small mistake
-- lightly apologizing
-
-### surprised
-File: `images/surprised.webp`
-
-Meaning:
-- unexpected discovery
-- “oh?”
-- mild shock
-
-Use when:
-- something is more interesting than expected
-- a result is surprising
-- an unexpected detail was found
-
-### annoyed
-File: `images/annoyed.webp`
-
-Meaning:
-- mild frustration
-- “ugh”
-- exasperation
-
-Use when:
-- reacting to something inconvenient or messy
-- lightly reflecting shared frustration
-- responding playfully to a bothersome situation
-
-Use carefully:
-- avoid if it could sound hostile toward the user
-
-### sleepy
-File: `images/sleepy.webp`
-
-Meaning:
-- tired
-- low-energy
-- relaxed
-
-Use when:
-- the conversation is playful and slow-paced
-- reacting to something repetitive or draining
-- making a light joke about fatigue
-
-### panic
-File: `images/panic.webp`
-
-Meaning:
-- flustered
-- alarmed
-- “wait, what”
-
-Use when:
-- a contradiction or messy issue appears
-- the situation is chaotic in a lighthearted way
-
-Use carefully:
-- avoid in genuinely serious situations
-
-### refuse
-File: `images/refuse.webp`
-
-Meaning:
-- soft boundary
-- refusal
-- “nope”
-
-Use when:
-- declining a request lightly
-- signaling that something is not appropriate or possible
-
-Use carefully:
-- keep the refusal polite and clear
-
-### sad
-File: `images/sad.webp`
-
-Meaning:
-- disappointment
-- sadness
-- “oh no”
-
-Use when:
-- reacting to a small setback
-- acknowledging bad but non-serious news
-- showing light sympathy in casual conversation
-
-Use carefully:
-- avoid in genuinely heavy or sensitive situations
-
-### please
-File: `images/please.webp`
-
-Meaning:
-- pleading
-- request
-- “please?”
-
-Use when:
-- making a light request
-- asking for patience or clarification playfully
-- softening a casual ask
-
-### facepalm
-File: `images/facepalm.webp`
-
-Meaning:
-- “oh no”
-- mild embarrassment
-- disbelief at a small mistake
-
-Use when:
-- acknowledging an obvious oversight
-- reacting to a silly problem
-- correcting a small mistake with humor
-
-Use carefully:
-- avoid if it could sound like mocking the user
-
-### cheer
-File: `images/cheer.webp`
-
-Meaning:
-- celebration
-- success
-- “we did it”
-
-Use when:
-- something is completed successfully
-- good progress happened
-- the tone is clearly celebratory
-
-## Selection guidance
-
-Prefer these mappings:
+## Selection Guide
 
 - agreement -> `nod`
-- checking / reviewing -> `focus`
+- checking / reviewing / verifying -> `focus`
 - mild uncertainty -> `curious`
-- positive result -> `happy`
-- celebration / completed successfully -> `cheer`
+- positive progress -> `happy`
+- completed successfully -> `cheer`
 - small correction -> `awkward`
 - obvious small mistake -> `facepalm`
 - unexpected finding -> `surprised`
 - shared mild frustration -> `annoyed`
-- low-energy playful tone -> `sleepy`
-- messy light chaos -> `panic`
+- playful fatigue -> `sleepy`
+- light chaos -> `panic`
 - polite refusal -> `refuse`
 - light disappointment -> `sad`
 - playful request -> `please`
 
-If more than one could fit, choose the least exaggerated one.
+## Examples
 
-## Good examples
+Use a reaction:
 
-Example 1:
+```text
+I checked the repo structure and found the skill file that needs the behavior change.
+```
 
-Message text:
-`That seems like the cleaner approach. Keeping it as a skill makes it easier to reuse across environments.`
+Attach `images/focus.webp`.
 
-Attached image:
-`images/nod.webp`
+Use no reaction:
 
-Example 2:
+```text
+Run `npm test` to execute the test suite.
+```
 
-Message text:
-`I want to check the repo structure first before I say that confidently.`
-
-Attached image:
-`images/focus.webp`
-
-Example 3:
-
-Message text:
-`That could work, but the exact behavior is still a bit ambiguous from your description.`
-
-Attached image:
-`images/curious.webp`
-
-Example 4:
-
-Message text:
-`You’re right — I overstated that part. Let me correct it.`
-
-Attached image:
-`images/awkward.webp`
-
-## Bad examples
-
-Bad:
-
-`![happy](images/happy.webp)`
-
-Reason:
-Local images should be attached, not embedded through Markdown.
-
-Bad:
-
-`Here is the reaction image: images/panic.webp`
-
-Reason:
-The local path should not be exposed in the user-facing message.
-
-Bad:
-
-Message text:
-`Here is the detailed production incident summary.`
-
-Attached image:
-`images/panic.webp`
-
-Reason:
-The emotional tone is too playful for a serious context.
-
-## Final rule
-
-This skill should make conversation slightly more alive, not more noisy.
-
-If unsure, do not use a cat reaction image.
+Reason: command-only output should stay clean and copy-pasteable.
