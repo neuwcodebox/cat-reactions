@@ -40,6 +40,7 @@ When unsure whether an exclusion applies, skip the reaction.
 Cat reaction files are local WebP assets in `images/`.
 
 - Attach the selected image file out-of-band when the runtime supports attachments.
+- Resolve the selected image to an absolute file path before attaching it. For example, `images/focus.webp` means the `focus.webp` file inside this skill's `images/` directory, such as `/absolute/path/to/skills/cat-reactions/images/focus.webp`.
 - Do not write Markdown image syntax for local images.
 - Do not expose local image paths in user-facing text.
 - Do not mention that an image was selected.
@@ -47,7 +48,7 @@ Cat reaction files are local WebP assets in `images/`.
 Correct:
 
 - Message text: `I checked the repo structure and found the skill file that needs the behavior change.`
-- Attached file: `images/focus.webp`
+- Attached file: `/absolute/path/to/skills/cat-reactions/images/focus.webp`
 
 Incorrect:
 
